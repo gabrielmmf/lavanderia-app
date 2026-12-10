@@ -20,9 +20,11 @@ type BookingCardProps = {
     booking: { id?: string; apartmentNumber: string; machineNumber?: number; startTime: string; endTime: string }
     compact?: boolean
     onDelete?: (id: string) => void | Promise<void>
+    /** Painel administrativo: permite apagar mesmo um agendamento já efetivado. */
+    ignoreLock?: boolean
 }
 
-export function BookingCard({ booking, compact, onDelete }: BookingCardProps) {
+export function BookingCard({ booking, compact, onDelete, ignoreLock }: BookingCardProps) {
     const [showConfirm, setShowConfirm] = useState(false)
 
     const timeRange = `${formatTimeBR(booking.startTime)} até ${formatTimeBR(booking.endTime)}`
@@ -34,7 +36,8 @@ export function BookingCard({ booking, compact, onDelete }: BookingCardProps) {
         setShowConfirm(false)
     }
 
-    const effectuated = isBookingEffectuated(new Date(booking.startTime), new Date(booking.endTime))
+    const effectuated =
+        !ignoreLock && isBookingEffectuated(new Date(booking.startTime), new Date(booking.endTime))
     const canDelete = booking.id && onDelete && !effectuated
     const locked = booking.id && onDelete && effectuated
     const lockedLabel = `Agendamento já efetivado — começou há mais de ${EFFECTUATION_DELAY_LABEL} (ou já terminou) — e não pode mais ser apagado`

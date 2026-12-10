@@ -14,6 +14,7 @@ import {
   MAX_BOOKING_HOURS,
   isBookingEffectuated,
   isValidMachineNumber,
+  MachineInMaintenanceError,
 } from "./booking-rules"
 
 export {
@@ -26,6 +27,7 @@ export {
   MAX_APARTMENT_BOOKINGS,
   MAX_APARTMENT_BOOKINGS_PER_WINDOW,
   MAX_BOOKING_HOURS,
+  MachineInMaintenanceError,
 } from "./booking-rules"
 
 /** Janela de retenção de agendamentos já encerrados, em milissegundos. */
@@ -100,6 +102,23 @@ export async function createBooking(data: CreateBookingInput) {
   if (conflict) {
     throw new BookingValidationError(
       `Máquina ${data.machineNumber} já está agendada nesse horário`
+    )
+  }
+
+  const maintenance = await prisma.maintenance.findFirst({
+    where: {
+      machineNumber: data.machineNumber,
+      startTime: { lt: data.endTime },
+      endTime: { gt: data.startTime },
+    },
+    orderBy: { startTime: "asc" },
+  })
+
+  if (maintenance) {
+    throw new MachineInMaintenanceError(
+      `A máquina ${data.machineNumber} está em manutenção de ${formatDateTimeBR(maintenance.startTime)} até ${formatDateTimeBR(maintenance.endTime)}` +
+        (maintenance.reason ? ` (${maintenance.reason})` : "") +
+        ". Escolha outra máquina ou outro horário."
     )
   }
 
