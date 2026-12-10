@@ -124,3 +124,18 @@ export class BookingValidationError extends Error {
     this.name = "BookingValidationError"
   }
 }
+
+/** Lançado quando a máquina está interditada (manutenção) no horário pedido. */
+export class MachineInMaintenanceError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = "MachineInMaintenanceError"
+  }
+}
+
+/**
+ * Tamanho máximo de um aviso da administração, em caracteres. O aviso aparece
+ * no topo da tela principal, inclusive no celular: mais que isso empurra o
+ * formulário de agendamento para fora da tela.
+ */
+export const MAX_NOTICE_LENGTH = 500

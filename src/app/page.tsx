@@ -8,6 +8,7 @@ import { Info } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { useStoredApartment } from "@/lib/apartment-storage"
 import { NotificationToggle } from "@/components/booking/NotificationToggle"
+import { NoticeBanner } from "@/components/booking/NoticeBanner"
 import { useNotifications } from "@/lib/useNotifications"
 import { NOTIFICATION_LEAD_MINUTES } from "@/lib/notifications-config"
 import {
@@ -56,6 +57,8 @@ export default function Home() {
             <NotificationToggle apartmentNumber={apartment} />
           </CardContent>
         </Card>
+
+        <NoticeBanner />
 
         <BookingForm
           apartment={apartment}
