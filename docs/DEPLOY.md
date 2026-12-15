@@ -314,6 +314,29 @@ como secreta é contradição em termos: ela é servida ao navegador por defini�
 A partir de agora o smoke test reprova o deploy nesse estado, então o erro não
 volta calado.
 
+### Painel administrativo (`/admin`)
+
+O painel da administração do prédio (avisos, interdição de máquinas, exclusão
+de qualquer agendamento) só liga quando as duas variáveis abaixo existem no
+ambiente. Sem elas, ou com valores curtos demais, ele fica **desativado**: a
+tela de login diz isso e nenhuma senha é aceita. Não existe senha padrão.
+
+```bash
+npx vercel env add ADMIN_PASSWORD <ambiente>        # mínimo 12 caracteres
+npx vercel env add ADMIN_SESSION_SECRET <ambiente>  # gere com: openssl rand -hex 32
+```
+
+- Use **senhas diferentes** em Preview e em Production: o link do preview
+  circula mais e o banco dele é uma cópia do de produção.
+- Crie as duas como **`encrypted`**, não `sensitive` (ver a seção seguinte).
+  Uma `sensitive` chega ao app como o texto `[SENSITIVE]`, curto demais, e o
+  painel fica desativado.
+- **Trocar a senha:** altere `ADMIN_PASSWORD` e faça um novo deploy. As sessões
+  abertas caem na hora, porque a assinatura do cookie inclui um hash da senha.
+- A sessão dura 12 horas. Depois de 5 senhas erradas em 15 minutos o IP fica
+  bloqueado até a janela passar. O contador é em memória, por instância da
+  Vercel: ele atrasa a força bruta, e quem protege de fato é a senha longa.
+
 ### O `CRON_SECRET` precisa bater entre Vercel e GitHub
 
 O `CRON_SECRET` da Vercel e o secret de mesmo nome no GitHub **têm que ser o

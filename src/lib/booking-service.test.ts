@@ -9,6 +9,7 @@ const {
   BookingNotFoundError,
   BookingValidationError,
   BookingWeeklyLimitError,
+  MachineInMaintenanceError,
   createBooking,
   deleteBooking,
   deleteExpiredBookings,
@@ -104,6 +105,40 @@ describe("createBooking", () => {
 
     await expect(createBooking(input())).rejects.toThrow(/já está agendada/)
     expect(prismaMock.booking.create).not.toHaveBeenCalled()
+  })
+
+  it("recusa agendamento numa máquina interditada e diz até quando", async () => {
+    prismaMock.maintenance.findFirst.mockResolvedValue({
+      id: "m1",
+      machineNumber: 1,
+      startTime: new Date(2026, 6, 27, 11, 0),
+      endTime: new Date(2026, 6, 27, 18, 0),
+      reason: "conserto do motor",
+    })
+
+    const error = await createBooking(input()).catch((e: unknown) => e)
+
+    expect(error).toBeInstanceOf(MachineInMaintenanceError)
+    expect(String(error)).toMatch(/máquina 1 está em manutenção/)
+    expect(String(error)).toMatch(/27\/07\/2026 18:00/)
+    expect(String(error)).toMatch(/conserto do motor/)
+    expect(prismaMock.booking.create).not.toHaveBeenCalled()
+  })
+
+  it("consulta a interdição da mesma máquina com intervalos semiabertos", async () => {
+    prismaMock.booking.create.mockResolvedValue({ id: "b1" })
+    const data = input({ machineNumber: 2 })
+
+    await createBooking(data)
+
+    expect(prismaMock.maintenance.findFirst).toHaveBeenCalledWith({
+      where: {
+        machineNumber: 2,
+        startTime: { lt: data.endTime },
+        endTime: { gt: data.startTime },
+      },
+      orderBy: { startTime: "asc" },
+    })
   })
 
   it("consulta conflito com intervalos semiabertos (start < end && end > start)", async () => {

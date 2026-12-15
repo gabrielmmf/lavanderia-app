@@ -8,6 +8,13 @@ Não há login: o morador se identifica pelo número do apartamento, guardado no
 `localStorage`. Isso é intencional — é um prédio pequeno e o custo de uma tela
 de autenticação não se paga. **Não introduza autenticação sem pedir.**
 
+A única exceção é o painel da administração do prédio em `/admin` (avisos e
+interdição de máquinas), protegido por uma senha única — ver
+`src/lib/admin-auth.ts` e `docs/DEPLOY.md`. Ele falha fechado: sem
+`ADMIN_PASSWORD` e `ADMIN_SESSION_SECRET` fica desativado. Toda rota em
+`src/app/api/admin/` começa com `isAdminRequest`; não há proxy/middleware
+fazendo isso por ela.
+
 ## Stack
 
 | Camada    | Escolha                                              |
@@ -42,10 +49,14 @@ src/
   app/
     api/bookings/            CRUD de agendamentos
     api/notifications/       inscrição e cancelamento de Web Push
+    api/notices/             avisos ativos (público)
+    api/admin/               rotas do painel — todas exigem sessão de admin
+    admin/                   login e painel da administração
     api/cron/notifications/  ciclo de envio (protegido por CRON_SECRET)
-    page.tsx                 única página do app
+    page.tsx                 página dos moradores
   components/
     booking/                 componentes de domínio
+    admin/                   login e painel da administração
     ui/                      shadcn — não edite à mão, use o CLI do shadcn
   lib/
     booking-rules.ts         constantes e erros de domínio (SEM dependências)
@@ -53,6 +64,8 @@ src/
     booking-time.ts          cálculo de horários do formulário
     notification-service.ts  ciclo de Web Push
     cron-auth.ts             validação do CRON_SECRET
+    admin-auth.ts            senha, sessão e limite de tentativas do painel
+    admin-service.ts         avisos, interdições e exclusão pelo admin
     prisma.ts                singleton do Prisma Client
   generated/prisma/          gerado — nunca edite, nunca commite
 prisma/
@@ -163,6 +176,8 @@ O auto-deploy da Vercel por push está **desligado** (`vercel.json` →
 | `VAPID_SUBJECT`                | Vercel (opcional)       | `mailto:` exigido pelo VAPID               |
 | `CRON_SECRET`                  | Vercel + secret do repo | Protege `/api/cron/notifications`          |
 | `NEXT_PUBLIC_NOTIFICATIONS_ENABLED` | Vercel (nenhum ambiente hoje) | `"true"` liga as notificações; ausente = desligado |
+| `ADMIN_PASSWORD`               | Vercel (encrypted)      | Senha do painel `/admin` (mín. 12 caracteres); ausente = painel desligado |
+| `ADMIN_SESSION_SECRET`         | Vercel (encrypted)      | Assina o cookie de sessão do painel (mín. 32 caracteres) |
 
 Sem as chaves VAPID o app funciona normalmente: as notificações apenas ficam
 indisponíveis, sem quebrar build nem runtime. Isso é proposital.

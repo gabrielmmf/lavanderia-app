@@ -40,3 +40,24 @@ model PushSubscription {
 
   @@index([apartmentNumber])
 }
+
+/// Aviso geral publicado pela administração e exibido na tela principal.
+model Notice {
+  id        String   @id @default(uuid())
+  message   String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+/// Período em que uma máquina fica interditada (manutenção) e não aceita
+/// novos agendamentos.
+model Maintenance {
+  id            String   @id @default(uuid())
+  machineNumber Int
+  startTime     DateTime
+  endTime       DateTime
+  reason        String?
+  createdAt     DateTime @default(now())
+
+  @@index([machineNumber, startTime, endTime])
+}

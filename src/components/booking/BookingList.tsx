@@ -66,10 +66,13 @@ export function BookingList({
   refresh,
   onRefresh,
   currentApartment,
+  isAdmin = false,
 }: {
   refresh?: number
   onRefresh?: () => void
   currentApartment?: string
+  /** Painel administrativo: pode apagar qualquer agendamento, inclusive efetivado. */
+  isAdmin?: boolean
 }) {
   const [bookings, setBookings] = useState<Booking[]>([])
   const [viewDate, setViewDate] = useState(new Date())
@@ -85,7 +88,8 @@ export function BookingList({
   }, [refresh])
 
   async function handleDelete(id: string) {
-    const res = await fetch(`/api/bookings/${id}`, { method: "DELETE" })
+    const endpoint = isAdmin ? `/api/admin/bookings/${id}` : `/api/bookings/${id}`
+    const res = await fetch(endpoint, { method: "DELETE" })
     if (!res.ok) {
       const data = await res.json()
       alert(data.error || "Erro ao excluir")
@@ -167,10 +171,12 @@ export function BookingList({
                             key={b.id}
                             booking={b}
                             compact
+                            ignoreLock={isAdmin}
                             onDelete={
-                              currentApartment &&
-                              b.apartmentNumber.trim().toLowerCase() ===
-                                currentApartment.trim().toLowerCase()
+                              isAdmin ||
+                              (currentApartment &&
+                                b.apartmentNumber.trim().toLowerCase() ===
+                                  currentApartment.trim().toLowerCase())
                                 ? handleDelete
                                 : undefined
                             }

@@ -7,6 +7,7 @@ import {
   BookingLimitError,
   BookingLockedError,
   BookingWeeklyLimitError,
+  MachineInMaintenanceError,
 } from "@/lib/booking-service"
 import { errorResponse } from "@/lib/api-errors"
 
@@ -25,7 +26,11 @@ export async function POST(req: Request) {
     return NextResponse.json(booking)
   } catch (error) {
     let status = 400
-    if (error instanceof BookingLimitError || error instanceof BookingLockedError) {
+    if (
+      error instanceof BookingLimitError ||
+      error instanceof BookingLockedError ||
+      error instanceof MachineInMaintenanceError
+    ) {
       status = 409
     } else if (error instanceof BookingWeeklyLimitError) {
       status = 429

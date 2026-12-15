@@ -141,6 +141,13 @@ export function RulesDialog({ trigger }: RulesDialogProps) {
             </section>
 
             <section>
+              <h3 className="font-semibold mb-2">🔧 Máquina em manutenção</h3>
+              <p className="text-muted-foreground">
+                A administração pode interditar uma máquina por um período, por exemplo para um conserto. Nesse período a máquina não aceita novos agendamentos, e o sistema avisa até quando ela fica parada. Avisos da administração aparecem no topo da tela.
+              </p>
+            </section>
+
+            <section>
               <h3 className="font-semibold mb-2">🗑️ Excluindo agendamentos</h3>
               <p className="text-muted-foreground">
                 Você só pode excluir os agendamentos do <strong>seu apartamento</strong>. O número do apartamento deve estar preenchido no formulário acima para o botão de excluir aparecer nos seus agendamentos no calendário.
