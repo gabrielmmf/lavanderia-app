@@ -1,5 +1,17 @@
 # lavanderia-app
 
+## 0.5.0
+
+### Minor Changes
+
+- [#21](https://github.com/gabrielmmf/lavanderia-app/pull/21) [`e9414d2`](https://github.com/gabrielmmf/lavanderia-app/commit/e9414d20345f8c8f179a4b52a59bd2d61097165f) Thanks [@gabrielmmf](https://github.com/gabrielmmf)! - A administração do prédio ganhou um painel próprio, em `/admin`, protegido por
+  senha. Por ele dá para publicar avisos, que aparecem no topo da tela principal
+  para todos os moradores, e interditar uma máquina por um período, por exemplo
+  para um conserto. Quem tentar agendar uma máquina interditada vê até quando ela
+  fica parada e o motivo. A administração também pode apagar qualquer
+  agendamento, mesmo um já efetivado. Para os moradores nada muda: o app continua
+  sem login.
+
 ## 0.4.0
 
 ### Minor Changes
