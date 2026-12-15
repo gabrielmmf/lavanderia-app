@@ -22,4 +22,3 @@ CREATE TABLE "Maintenance" (
 
 -- CreateIndex
 CREATE INDEX "Maintenance_machineNumber_startTime_endTime_idx" ON "Maintenance"("machineNumber", "startTime", "endTime");
-
