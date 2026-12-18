@@ -51,5 +51,30 @@
   },
   "context": {
     "budgetTokens": 8000
+  },
+  "env": {
+    "contract": ".env.example",
+    "_ignoreReason": "Lidas só pelos scripts de .github/scripts, que recebem os valores do próprio workflow; não são variáveis do app.",
+    "ignore": [
+      "APPLY",
+      "BODY",
+      "EXPECTED_DB_ENDPOINT",
+      "KEEP_RECENT",
+      "MARKER",
+      "PR_NUMBER",
+      "REPO",
+      "RETENTION_DAYS",
+      "VERCEL_AUTOMATION_BYPASS_SECRET",
+      "VERCEL_ORG_ID",
+      "VERCEL_PROJECT_ID",
+      "VERCEL_TOKEN"
+    ]
+  },
+  "tests": {
+    "globs": [
+      "src/**/*.test.ts",
+      "src/**/*.test.tsx",
+      "tests/**/*.test.ts"
+    ]
   }
 }

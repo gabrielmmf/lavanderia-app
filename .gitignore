@@ -48,3 +48,6 @@ next-env.d.ts
 
 # capturas de tela da verificação visual (scripts/capture-screen.mjs)
 /.claude/evidence/
+
+# o contrato de variáveis (só nomes, sem valores) é versionado
+!.env.example
