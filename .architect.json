@@ -1,6 +1,32 @@
 {
   "architectVersion": "0.9.1",
   "lastRun": "2026-12-18",
+  "services": {
+    "vercel": {
+      "projectName": "lavanderia-app",
+      "teamSlug": "gabrielmmfs-projects"
+    },
+    "neon": {
+      "projectId": "restless-flower-20646204",
+      "projectName": "lavanderia733",
+      "productionBranch": "production",
+      "region": "aws-sa-east-1"
+    }
+  },
+  "urls": {
+    "production": "https://lavanderia-app-two.vercel.app"
+  },
+  "docs": {
+    "architecture": "docs/arquitetura.md",
+    "deploy": "docs/DEPLOY.md"
+  },
+  "ui": {
+    "paths": [
+      "src/app/**",
+      "src/components/**"
+    ],
+    "evidenceDir": ".claude/evidence"
+  },
   "ecosystem": {
     "kind": "node",
     "packageManager": "npm"

@@ -45,3 +45,6 @@ next-env.d.ts
 
 # configuração local do Claude Code (a compartilhada fica versionada)
 .claude/settings.local.json
+
+# capturas de tela da verificação visual (scripts/capture-screen.mjs)
+/.claude/evidence/
