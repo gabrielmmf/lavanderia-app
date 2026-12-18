@@ -76,5 +76,34 @@
       "src/**/*.test.tsx",
       "tests/**/*.test.ts"
     ]
+  },
+  "specs": {
+    "dir": "docs/specs",
+    "archive": "docs/specs/archive"
+  },
+  "tiers": {
+    "2": {
+      "paths": [
+        "src/**"
+      ],
+      "minFilesChanged": 6
+    },
+    "3": {
+      "paths": [
+        "prisma/schema.prisma",
+        "prisma/migrations/**",
+        "src/lib/admin-auth.ts",
+        "src/app/api/admin/**",
+        "src/app/admin/**",
+        "src/lib/booking-rules.ts",
+        "src/lib/notifications-config.ts",
+        ".github/workflows/**",
+        "vercel.json"
+      ],
+      "diff": {
+        "dropsColumn": true,
+        "deletesExportedSymbol": true
+      }
+    }
   }
 }
