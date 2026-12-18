@@ -57,6 +57,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      # Move as specs com status shipped para docs/specs/archive. Roda antes
+      # dos changesets para a mudança entrar no mesmo commit de versão, sem um
+      # segundo push. Spec entregue que fica na pasta principal é lida por
+      # agente como descrição do sistema atual.
+      - name: Arquivar specs entregues
+        run: node scripts/archive-specs.mjs
+
       # Consome os changesets pendentes: atualiza package.json e CHANGELOG.md.
       # Se não houver changeset (ex.: merge só de workflow), segue sem bump.
       - name: Aplicar changesets
