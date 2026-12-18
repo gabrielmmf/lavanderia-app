@@ -18,7 +18,7 @@ git diff main...HEAD --stat
 git diff main...HEAD
 ```
 
-Leia `CLAUDE.md` para as regras de negócio e convenções.
+Leia `AGENTS.md` para as regras de negócio e convenções.
 
 ## O que verificar
 
@@ -46,7 +46,7 @@ Leia `CLAUDE.md` para as regras de negócio e convenções.
    degradação elegante.
 8. **Textos de UI e mensagens de erro em português.**
 9. **`src/components/ui/` não editado à mão** (é shadcn).
-10. **Env var nova** está documentada no `CLAUDE.md` e no `docs/DEPLOY.md`? Se
+10. **Env var nova** está documentada no `AGENTS.md`, no `.env.example` e no `docs/DEPLOY.md`? Se
     for lida pelo build (`NEXT_PUBLIC_*`) ou pelo CI, ela precisa existir na
     Vercel como `encrypted`, nunca `sensitive` — uma `sensitive` não pode ser
     lida de volta, e o `vercel pull` do CI grava `"[SENSITIVE]"` no lugar do
