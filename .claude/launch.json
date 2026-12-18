@@ -1,0 +1,17 @@
+{
+  "_comment": [
+    "Servidor de desenvolvimento que o navegador do app Claude abre para olhar a tela",
+    "antes de dizer que uma mudança de interface funciona. Sem DATABASE_URL no",
+    ".env.local a página abre, mas o calendário fica vazio: para conferir dados reais,",
+    "use o preview do pull request."
+  ],
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lavanderia-app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    }
+  ]
+}

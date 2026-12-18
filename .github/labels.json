@@ -1,0 +1,25 @@
+{
+  "_comment": [
+    "TEMPLATE — use as-is. The SAME labels in every repository, on purpose:",
+    "a dashboard and a future PR-building agent filter issues across all",
+    "repositories by these exact names, so a repo that renames one drops out",
+    "of every cross-repo query silently. Sync with scripts/sync-labels.mjs.",
+    "",
+    "agente:aprovada  a human approved this issue for an agent to implement.",
+    "                 Nothing automated picks up an issue without it.",
+    "nivel:0..3       the change's tier, same scale as .architect.json `tiers`",
+    "                 and the spec loop: 0 trivial, 1 small, 2 needs a spec,",
+    "                 3 needs a human-approved plan.",
+    "",
+    "Names are Portuguese because they were fixed that way across this owner's",
+    "repositories; they are identifiers, not prose, and must not be translated",
+    "per repository."
+  ],
+  "labels": [
+    { "name": "agente:aprovada", "color": "0E8A16", "description": "Aprovada por um humano para um agente implementar" },
+    { "name": "nivel:0", "color": "C2E0C6", "description": "Nivel 0: trivial, sem spec" },
+    { "name": "nivel:1", "color": "BFD4F2", "description": "Nivel 1: pequena, sem spec" },
+    { "name": "nivel:2", "color": "FBCA04", "description": "Nivel 2: exige spec" },
+    { "name": "nivel:3", "color": "D93F0B", "description": "Nivel 3: exige plano aprovado por humano" }
+  ]
+}

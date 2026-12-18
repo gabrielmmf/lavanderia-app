@@ -22,7 +22,10 @@ jobs:
     name: Lint, tipos, testes e build
     runs-on: ubuntu-latest
     steps:
+      # Histórico completo: o spec-freshness compara a branch com a main.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -43,6 +46,19 @@ jobs:
 
       - name: Build de produção
         run: npm run build
+
+      # Checks do repositório (scripts/*.mjs): manifesto do .architect.json,
+      # contrato de variáveis, critério de aceite com teste e custo de contexto
+      # das instruções. Nomeados um a um em `npm run gates`, nunca descobertos:
+      # um gate que some quando o arquivo é renomeado é pior que gate nenhum.
+      - name: Gates do repositório
+        run: npm run gates
+
+      # Só avisa em nível < 3 e reprova quando código de uma spec entregue de
+      # nível 3 muda sem ela. Usa o histórico trazido pelo checkout.
+      - name: Specs atualizadas
+        if: github.event_name == 'pull_request'
+        run: node scripts/spec-freshness.mjs origin/main
 
   migrations:
     name: Migrations do Prisma

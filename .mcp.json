@@ -1,0 +1,14 @@
+{
+  "_comment": [
+    "Servidores MCP dos serviços que este repositório declara em .architect.json (services).",
+    "Todos autenticam por OAuth dentro da sessão (/mcp -> Authenticate), por isso o arquivo",
+    "pode ser commitado: não guarda credencial. Nunca coloque token ou header Authorization",
+    "aqui; o scripts/manifest-check.mjs reprova.",
+    "O Playwright é local (npx) e serve para a verificação visual da interface."
+  ],
+  "mcpServers": {
+    "vercel": { "type": "http", "url": "https://mcp.vercel.com" },
+    "neon": { "type": "http", "url": "https://mcp.neon.tech/mcp" },
+    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] }
+  }
+}

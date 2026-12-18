@@ -45,3 +45,13 @@ next-env.d.ts
 
 # configuração local do Claude Code (a compartilhada fica versionada)
 .claude/settings.local.json
+
+# capturas de tela da verificação visual (scripts/capture-screen.mjs)
+/.claude/evidence/
+
+# o contrato de variáveis (só nomes, sem valores) é versionado
+!.env.example
+/.claude/.architect-state.json
+/.claude/.architect-events.jsonl
+/.claude/settings.local.json
+/.claude/.architect-ledger*

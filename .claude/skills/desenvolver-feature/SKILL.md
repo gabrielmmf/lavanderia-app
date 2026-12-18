@@ -10,7 +10,7 @@ ausência dela já quebrou produção antes.
 
 ## 0. Antes de escrever código
 
-Leia `CLAUDE.md` se ainda não leu nesta sessão — ele tem as regras de negócio e
+Leia `AGENTS.md` se ainda não leu nesta sessão — ele tem as regras de negócio e
 as convenções que o CI cobra.
 
 Confirme em que branch você está:
@@ -62,7 +62,7 @@ janela de retenção etc. Ao adicionar ou alterar uma:
    novo. "Limite atingido" sozinho obriga o morador a adivinhar; "você já tem
    4 agendamentos nos últimos 7 dias, poderá agendar de novo a partir de
    quinta-feira às 14h" não.
-5. **Atualize a tabela de regras de negócio no `CLAUDE.md`** se a regra for
+5. **Atualize a tabela de regras de negócio no `AGENTS.md`** se a regra for
    grande o suficiente para estar listada lá.
 
 ### Antes de implementar um limite anti-abuso, verifique a premissa de dados
@@ -82,8 +82,8 @@ Antes de implementar uma regra desse tipo:
   chamada isolada da API. Pergunte "o que impede a pessoa de repetir isso
   todo santo dia?", não só "o que impede essa chamada específica?".
 - Se a correção depender de mudar uma regra de negócio já documentada no
-  `CLAUDE.md` (como a janela de retenção), **pergunte ao usuário antes** — a
-  seção "Regras de negócio" do `CLAUDE.md` existe justamente para isso.
+  `AGENTS.md` (como a janela de retenção), **pergunte ao usuário antes** — a
+  seção "Regras de negócio" do `AGENTS.md` existe justamente para isso.
 - Prefira a solução mais simples que resolve o problema de verdade (mudar
   uma constante) a uma mais robusta, porém mais pesada (tabela nova,
   migration) — mas ofereça a robusta como alternativa se a simples tiver

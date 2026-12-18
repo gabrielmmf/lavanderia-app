@@ -72,7 +72,9 @@ automatizam os passos 2 a 5 — o passo manual é aceitar o pull request.
 
 | Documento                                    | Sobre                                   |
 | -------------------------------------------- | --------------------------------------- |
-| [CLAUDE.md](CLAUDE.md)                        | Contexto do projeto para agentes de IA  |
+| [AGENTS.md](AGENTS.md)                        | Contexto do projeto para agentes de IA  |
+| [docs/constitution.md](docs/constitution.md)  | Para que o app existe e o que é inegociável |
+| [docs/arquitetura.md](docs/arquitetura.md)    | Arquitetura, com diagrama               |
 | [docs/DEPLOY.md](docs/DEPLOY.md)              | CI/CD, ambientes e configuração inicial |
 | [.changeset/README.md](.changeset/README.md)  | Como funcionam os changesets            |
 | `.claude/skills/`                             | Fluxos de trabalho detalhados           |

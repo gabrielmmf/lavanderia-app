@@ -1,0 +1,146 @@
+{
+  "architectVersion": "0.9.1",
+  "lastRun": "2026-12-18",
+  "services": {
+    "vercel": {
+      "projectName": "lavanderia-app",
+      "teamSlug": "gabrielmmfs-projects"
+    },
+    "neon": {
+      "projectId": "restless-flower-20646204",
+      "projectName": "lavanderia733",
+      "productionBranch": "production",
+      "region": "aws-sa-east-1"
+    }
+  },
+  "urls": {
+    "production": "https://lavanderia-app-two.vercel.app"
+  },
+  "docs": {
+    "architecture": "docs/arquitetura.md",
+    "deploy": "docs/DEPLOY.md"
+  },
+  "ui": {
+    "paths": [
+      "src/app/**",
+      "src/components/**"
+    ],
+    "evidenceDir": ".claude/evidence"
+  },
+  "ecosystem": {
+    "kind": "node",
+    "packageManager": "npm"
+  },
+  "commands": {
+    "install": "npm ci",
+    "lint": "npm run lint",
+    "typecheck": "npm run typecheck",
+    "test": "npm test",
+    "build": "npm run build",
+    "verify": "npm run verify"
+  },
+  "productionBranch": "main",
+  "decisions": {
+    "branchingModel": "trunk-with-preview",
+    "language": "pt-BR",
+    "versioning": "changesets",
+    "database": {
+      "provider": "neon",
+      "isolation": "branch-per-pr"
+    },
+    "ci": "quality.yml local mantido: o compartilhado fialhosoft/.github quality.yml@v1 perderia o job de migrations com drift check, as variáveis de fachada do build e o cache do npm. Os gates entram como passo no job local.",
+    "permissions": "Permissões do .claude/settings.json mantidas como estavam; a organização só acrescentou hooks."
+  },
+  "context": {
+    "budgetTokens": 8000
+  },
+  "env": {
+    "contract": ".env.example",
+    "_ignoreReason": "Lidas só pelos scripts de .github/scripts, que recebem os valores do próprio workflow; não são variáveis do app.",
+    "ignore": [
+      "APPLY",
+      "BODY",
+      "EXPECTED_DB_ENDPOINT",
+      "KEEP_RECENT",
+      "MARKER",
+      "PR_NUMBER",
+      "REPO",
+      "RETENTION_DAYS",
+      "VERCEL_AUTOMATION_BYPASS_SECRET",
+      "VERCEL_ORG_ID",
+      "VERCEL_PROJECT_ID",
+      "VERCEL_TOKEN"
+    ]
+  },
+  "tests": {
+    "globs": [
+      "src/**/*.test.ts",
+      "src/**/*.test.tsx",
+      "tests/**/*.test.ts"
+    ]
+  },
+  "specs": {
+    "dir": "docs/specs",
+    "archive": "docs/specs/archive"
+  },
+  "tiers": {
+    "2": {
+      "paths": [
+        "src/**"
+      ],
+      "minFilesChanged": 6
+    },
+    "3": {
+      "paths": [
+        "prisma/schema.prisma",
+        "prisma/migrations/**",
+        "src/lib/admin-auth.ts",
+        "src/app/api/admin/**",
+        "src/app/admin/**",
+        "src/lib/booking-rules.ts",
+        "src/lib/notifications-config.ts",
+        ".github/workflows/**",
+        "vercel.json"
+      ],
+      "diff": {
+        "dropsColumn": true,
+        "deletesExportedSymbol": true
+      }
+    }
+  },
+  "stagesApplied": [
+    "I",
+    "A",
+    "M",
+    "B",
+    "J",
+    "C",
+    "K",
+    "D",
+    "E",
+    "F",
+    "G",
+    "L",
+    "H"
+  ],
+  "stageVersions": {
+    "I": "0.9.1",
+    "A": "0.9.1",
+    "M": "0.9.1",
+    "B": "0.9.1",
+    "J": "0.9.1",
+    "C": "0.9.1",
+    "K": "0.9.1",
+    "D": "0.9.1",
+    "E": "0.9.1",
+    "F": "0.9.1",
+    "G": "0.9.1",
+    "L": "0.9.1",
+    "H": "0.9.1"
+  },
+  "stagesDeclined": [],
+  "manualSetupPending": [
+    "services.vercel.projectId e teamId: entrar na Vercel e copiar de Settings > General (ou .vercel/project.json após vercel link)",
+    "ARCHITECT_EVENTS_FILE no env de ~/.claude/settings.json, se quiser os eventos no painel"
+  ]
+}
