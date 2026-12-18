@@ -1,0 +1,29 @@
+{
+  "architectVersion": "0.9.1",
+  "lastRun": "2026-12-18",
+  "ecosystem": {
+    "kind": "node",
+    "packageManager": "npm"
+  },
+  "commands": {
+    "install": "npm ci",
+    "lint": "npm run lint",
+    "typecheck": "npm run typecheck",
+    "test": "npm test",
+    "build": "npm run build",
+    "verify": "npm run verify"
+  },
+  "productionBranch": "main",
+  "decisions": {
+    "branchingModel": "trunk-with-preview",
+    "language": "pt-BR",
+    "versioning": "changesets",
+    "database": {
+      "provider": "neon",
+      "isolation": "branch-per-pr"
+    }
+  },
+  "context": {
+    "budgetTokens": 8000
+  }
+}
