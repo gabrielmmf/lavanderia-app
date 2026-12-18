@@ -1,5 +1,14 @@
 # lavanderia-app
 
+## 0.5.1
+
+### Patch Changes
+
+- [#23](https://github.com/gabrielmmf/lavanderia-app/pull/23) [`d243bf4`](https://github.com/gabrielmmf/lavanderia-app/commit/d243bf4f6f7ff6a632a483ed86bdd7da29dcaf55) Thanks [@gabrielmmf](https://github.com/gabrielmmf)! - Organiza o repositório no padrão do architect 0.9.1: constituição, AGENTS.md
+  como fonte das instruções, manifesto com os serviços (Vercel e Neon), diagrama
+  de arquitetura, contrato de variáveis de ambiente, specs com gates de
+  rastreabilidade no CI e hooks do Claude Code. O app em si não muda.
+
 ## 0.5.0
 
 ### Minor Changes
