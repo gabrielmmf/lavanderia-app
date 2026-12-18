@@ -51,3 +51,7 @@ next-env.d.ts
 
 # o contrato de variáveis (só nomes, sem valores) é versionado
 !.env.example
+/.claude/.architect-state.json
+/.claude/.architect-events.jsonl
+/.claude/settings.local.json
+/.claude/.architect-ledger*
