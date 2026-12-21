@@ -42,7 +42,18 @@ confirme que ele **falha**:
 npx vitest run src/lib/booking-service.test.ts
 ```
 
-Um teste que passa antes da correção não está testando o bug.
+Um teste que passa antes da correção não está testando o bug. Monte o teste
+a partir dos passos do relato (o formulário de bug pede passos, esperado e o
+que aconteceu): o teste faz os passos e afirma o esperado, e tem que falhar
+pelo sintoma relatado, não por erro de import.
+
+O CI confere isso: o `fail-to-pass` roda os testes do PR contra o código da
+`main` e reprova um PR `fix:` cujo teste novo passa lá. Rode antes do push,
+com a árvore limpa (tudo commitado):
+
+```bash
+node scripts/fail-to-pass.mjs --fix
+```
 
 ## 3. Corrija na camada certa
 
@@ -57,6 +68,15 @@ Corrija onde está a causa, não onde apareceu o sintoma:
 ```bash
 npm run verify
 ```
+
+Depois reproduza o relato original no build corrigido, do jeito que o morador
+encontrou: a tela no navegador, a requisição, o comando. Escreva o que
+aconteceu em "Verificação" no corpo do PR. Para bug de tela, o agente
+`architect:verifier` faz isso num contexto limpo, com os passos do relato.
+
+Nunca chegue ao verde apagando, pulando ou afrouxando um teste existente. Se um
+quebrar, ou a correção está errada ou o teste codificava o bug; no segundo
+caso, mude de propósito e explique em "Mudanças nos testes" no PR.
 
 Depois: changeset `patch` descrevendo o que estava errado do ponto de vista do
 morador.

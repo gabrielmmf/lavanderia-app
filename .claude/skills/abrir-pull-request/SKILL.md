@@ -33,6 +33,19 @@ no pull request — `npx changeset --empty` não satisfaz este check (o
 Se houver alteração em `prisma/`, confirme que a migration é aditiva (skill
 `migracao-banco`) e mencione isso na descrição.
 
+Se a branch implementa uma spec de nível 2 ou 3, rode antes o subagente
+`spec-reviewer` (resultado em `## Review` no `notes.md`) e depois o
+`architect:verifier` (resultado em `## Verification`). O `gh pr create` é
+recusado sem os dois.
+
+Se algum teste existente foi apagado, pulado ou perdeu asserções, o corpo
+precisa da seção "Mudanças nos testes" dizendo por quê, ou o `test-integrity`
+reprova:
+
+```bash
+node scripts/test-integrity.mjs
+```
+
 ## 2. Commite o que estiver pendente
 
 Se `git status` mostrar mudanças não commitadas, commite-as seguindo a
@@ -51,6 +64,15 @@ gh pr create --base main --title "<tipo>: <resumo curto>" --body "$(cat <<'EOF'
 ## O que muda
 
 <uma ou duas frases, do ponto de vista de quem usa o app>
+
+## Verificação
+
+<o que aconteceu quando a mudança foi usada: a tabela do verifier, ou numa
+correção os passos do relato no build corrigido e o que fazem agora>
+
+## Mudanças nos testes
+
+<vazio, ou por arquivo: qual teste foi apagado/pulado/enfraquecido e por quê>
 
 ## Como validar
 

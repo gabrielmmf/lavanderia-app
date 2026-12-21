@@ -1,0 +1,76 @@
+name: Evidências do PR
+
+# Os dois portões que julgam os TESTES do pull request, não o código
+# (architect 0.10.0, templates/workflows/pr-evidence.yml):
+#
+#   fail-to-pass    o teste de regressão de uma correção falha no código da
+#                   main e passa com a correção
+#   test-integrity  nenhum teste apagado, pulado ou enfraquecido sem motivo
+#                   escrito no corpo do PR ("## Mudanças nos testes")
+#
+# Workflow próprio, e não jobs no ci.yml, porque os dois leem o título ou o
+# corpo do PR: precisam rodar de novo quando eles são editados (`edited`), sem
+# rodar de novo a qualidade inteira.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+concurrency:
+  group: pr-evidence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test-integrity:
+    name: Integridade dos testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Node puro, sem dependência: sem setup e sem install.
+      - name: Garante a base de comparação
+        run: git fetch origin main:refs/remotes/origin/main
+
+      # Título e corpo passam por env, nunca dentro do script: são texto
+      # digitado por gente (ou por agente) e executariam se interpolados.
+      - name: Nenhum teste apagado, pulado ou enfraquecido sem motivo
+        env:
+          BASE_REF: origin/main
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/test-integrity.mjs
+
+  fail-to-pass:
+    name: Teste de regressão falha sem a correção
+    runs-on: ubuntu-latest
+    # Numa edição, só o título muda o veredito (é ele que diz se é correção).
+    # Editar o corpo não roda a suíte de novo.
+    if: ${{ github.event.action != 'edited' || github.event.changes.title }}
+    env:
+      # Os mesmos valores de fachada do quality.yml: os testes não abrem
+      # conexão com banco real.
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/placeholder
+      NEXT_PUBLIC_VAPID_PUBLIC_KEY: BPTqZN88yMEP4Femto_G0OwYKXVn9whAZYlfVDi4IVB0sTSbmvJKA2rTKA0PCzpnwU5jAAmjkLgX3CeYdG0tdac
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Garante a base de comparação
+        run: git fetch origin main:refs/remotes/origin/main
+
+      - name: Testes contra o código da main
+        env:
+          BASE_REF: origin/main
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node scripts/fail-to-pass.mjs

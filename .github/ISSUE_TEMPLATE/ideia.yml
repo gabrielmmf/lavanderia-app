@@ -1,0 +1,49 @@
+# Uma ideia só vira trabalho quando tem critério de aceite que alguém confere.
+# Pedir aqui, na hora em que a ideia é escrita, é o que deixa um agente pegar a
+# issue depois sem adivinhar. O rótulo agente:aprovada NÃO é posto por este
+# formulário: aprovar é ato humano, depois de ler.
+name: Ideia
+description: Algo que o app deveria fazer, e como saber que ficou pronto
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: O que falta ou está errado hoje, do ponto de vista de quem usa.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ideia
+      description: O que deve mudar. Um parágrafo; o como fica na spec.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: |
+        Um por linha, cada um provável por teste ou captura de tela.
+        QUANDO <gatilho> O SISTEMA DEVE <resposta>.
+      placeholder: |
+        - QUANDO um morador abre a página O SISTEMA DEVE mostrar as reservas de hoje.
+        - SE o horário já estiver reservado O SISTEMA DEVE recusar a reserva com uma mensagem.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Fora de escopo
+      description: O que alguém poderia esperar disto e não vai ter.
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Nível (palpite)
+      description: Quem revisa põe o rótulo nivel:N; isto é só o palpite de quem escreve.
+      options:
+        - "0: trivial"
+        - "1: pequena"
+        - "2: pede spec"
+        - "3: pede plano aprovado"

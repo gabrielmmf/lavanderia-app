@@ -12,6 +12,18 @@ Spec: <!-- docs/specs/NNN-slug, ou "nível 0/1, sem spec" -->
 | -------- | ----------- |
 | AC-001 | `src/...test.ts` |
 
+## Verificação
+
+<!-- O que aconteceu quando a mudança foi USADA, não o que os testes dizem: a
+     tabela do agente verifier (nível 2 ou 3: copiada do notes.md), ou, numa
+     correção, os passos do relato no build corrigido e o que eles fazem agora. -->
+
+## Mudanças nos testes
+
+<!-- Deixe vazio se nenhum teste existente foi apagado, pulado ou enfraquecido.
+     Senão, diga por quê, arquivo por arquivo: o job test-integrity do CI
+     reprova até esta seção explicar, e quem faz o merge lê aqui. -->
+
 ## Fora de escopo
 
 <!-- O que um revisor poderia esperar e não vai encontrar. -->
@@ -28,7 +40,7 @@ Spec: <!-- docs/specs/NNN-slug, ou "nível 0/1, sem spec" -->
 ## Checklist
 
 - [ ] `npm run verify` passa localmente (lint, tipos, testes, build)
-- [ ] Há testes cobrindo o comportamento novo ou o bug corrigido
+- [ ] Há testes cobrindo o comportamento novo; bug corrigido tem teste de regressão que falha sem a correção (o CI confere)
 - [ ] Há um changeset (`npm run changeset`) descrevendo a mudança
 - [ ] Se mexi no `schema.prisma`, gerei a migration (`npm run db:migrate`) e ela é aditiva
 - [ ] Se há spec, ela ainda descreve o que esta branch faz

@@ -170,6 +170,16 @@ Detalhes e receitas prontas estão na skill `testes`.
 npm test
 ```
 
+Escreva cada teste **antes** do código e veja ele falhar primeiro: teste que
+passa antes da implementação não testa nada. Nunca apague, pule ou afrouxe um
+teste existente para a mudança nova passar; se um teste antigo está errado para
+o comportamento novo, mude de propósito e diga por quê em "Mudanças nos
+testes" no corpo do PR (o job `test-integrity` do CI reprova até você dizer).
+
+Para critério visível na tela, escreva também um teste end-to-end que percorre
+o fluxo e leva o id do critério no nome. Conferir à mão uma vez prova hoje; o
+teste prova em toda mudança seguinte.
+
 ## 5. Migration, se houver mudança de dados
 
 Leia a skill `migracao-banco`. Em resumo: edite `schema.prisma`, rode
@@ -215,6 +225,13 @@ npm run verify
 
 Roda lint, tipos, testes e build — exatamente o que o CI roda. Se passar aqui,
 passa lá. **Não considere a tarefa pronta antes disso passar.**
+
+Depois **use**. Teste prova o que alguém pensou em afirmar. Em nível 2 ou 3,
+rode o subagente `architect:verifier` com a spec: num contexto limpo ele sobe o
+app, confere cada critério como um morador faria e escreve `## Verification`
+no `notes.md` da spec. Corrija cada ❌ e rode de novo. Em mudança menor, abra
+você mesmo (navegador para tela, requisição de verdade para rota) e diga o que
+viu.
 
 ## 8. Commite
 
@@ -276,4 +293,6 @@ Siga a skill `abrir-pull-request`. Depois relate ao usuário:
 | Migrations aplicam do zero                  | skill `migracao-banco`            |
 | `schema.prisma` bate com `migrations/`      | skill `migracao-banco`            |
 | Existe changeset                            | `npx changeset status --since=origin/main` |
+| Nenhum teste apagado, pulado ou enfraquecido sem motivo no PR | `node scripts/test-integrity.mjs --body-file <corpo>` |
+| Teste novo de correção falha sem a correção | `node scripts/fail-to-pass.mjs --fix` (árvore limpa) |
 | Preview responde na Vercel                  | só no CI                          |
