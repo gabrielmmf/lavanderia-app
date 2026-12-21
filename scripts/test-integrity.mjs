@@ -38,6 +38,7 @@ const TEST = [
   /^\s*func\s+Test\w*\s*\(/gm,                            // go
   /#\[(?:tokio::)?test\]/g,                               // rust
   /@Test\b/g,                                             // JUnit
+  /\[(?:Fact|Theory|Test|TestCase|TestMethod|DataTestMethod)\b/g, // xUnit, NUnit, MSTest
 ];
 // Markers that switch a test off, or switch every other test off.
 const MARKER = [
@@ -49,6 +50,8 @@ const MARKER = [
   /\bt\.Skip(?:Now|f)?\s*\(/g,
   /#\[ignore\]/g,
   /@Disabled\b/g,
+  /\[(?:Fact|Theory)\s*\(\s*Skip\s*=/g,                  // xUnit [Fact(Skip = "...")]
+  /\[Ignore\b/g,                                         // NUnit, MSTest
 ];
 // Assertions: calls and statements, never the bare word ("it('should add')"
 // renamed to "it('adds')" is not a weaker test, and `import assert from` is
@@ -57,7 +60,8 @@ const ASSERT = [
   /(?<![.\w$])expect\s*\(/g,                 // jest, vitest, playwright
   /\bassert\w*\s*[(.]/g,                      // assert(, assert.equal(, assertEqual(
   /^\s*assert\s+(?!from\b)\S/gm,               // python's assert statement
-  /\.should\b/g,                              // chai should
+  /\.[Ss]hould\b/g,                            // chai should, FluentAssertions .Should()
+  /\b(?:Assert|CollectionAssert|StringAssert)\.\w+\s*\(/g, // xUnit, NUnit, MSTest
   /\bt\.(?:Error|Errorf|Fatal|Fatalf|Fail|FailNow)\s*\(/g,
   /\brequire\.\w+\s*\(/g,                     // testify
 ];
