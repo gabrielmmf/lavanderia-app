@@ -75,7 +75,10 @@ const AMBIENT = new Set([
   // not application configuration, and flagging them would mean every repo that
   // installs the gates starts with three findings it can do nothing about.
   "CLAUDE_PROJECT_DIR", "CLAUDE_PLUGIN_ROOT", "BASE_REF",
-  "ARCHITECT_ALLOW_TIER3", "ARCHITECT_SKIP_STOP",
+  "ARCHITECT_ALLOW_TIER3", "ARCHITECT_SKIP_STOP", "ARCHITECT_SKIP_VISUAL",
+  "ARCHITECT_ALLOW_UNREVIEWED_PR", "ARCHITECT_ALLOW_UNVERIFIED_PR",
+  // The pull request gates (fail-to-pass, test-integrity) since 0.10.0.
+  "GITHUB_HEAD_REF", "GITHUB_BASE_REF", "GITHUB_STEP_SUMMARY", "PR_TITLE", "PR_BODY",
 ]);
 
 function cannotRun(message) {

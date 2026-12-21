@@ -192,20 +192,30 @@ confere isso (`scripts/trace-check.mjs`).
 Regras que valem sempre:
 
 1. **Toda mudança precisa de um changeset.** O CI reprova o pull request sem um.
-2. **Toda mudança de comportamento precisa de teste.** Bug corrigido sem teste
-   de regressão volta.
+2. **Toda mudança de comportamento precisa de teste, e bug começa por um.**
+   Reproduza o bug relatado num teste que falha antes de tocar no código. O CI
+   roda esse teste contra o código da `main` e reprova o PR se ele passar lá
+   (`fail-to-pass`). Nunca apague, pule ou afrouxe um teste para ficar verde:
+   corrija o código. Mudança de teste intencional vai em "Mudanças nos testes"
+   no corpo do PR, ou o CI reprova (`test-integrity`).
 3. **`npm run verify` tem que passar** antes de você considerar a tarefa pronta.
 4. **Migration é sempre aditiva.** As migrations rodam antes do deploy; um
    `DROP COLUMN` derruba a versão que ainda está no ar. Ver `docs/DEPLOY.md`.
-5. **Você commita e abre o pull request; o usuário só aprova o merge.** Depois
-   que `npm run verify` passar, faça o commit sem perguntar. O único passo
-   manual dele é aceitar o pull request. Nunca commite direto na `main`.
+5. **Você commita e abre o pull request. O merge só quando o usuário pedir na
+   conversa**, nunca por iniciativa própria, e nunca com check falhando. Depois
+   que `npm run verify` passar, faça o commit sem perguntar. Nunca commite
+   direto na `main`.
 6. **Mudança de tela só está pronta depois que alguém olhou.** Abra a página
    (o `npm run dev` de `.claude/launch.json` ou o preview do PR) no navegador,
    ou salve uma captura com `node scripts/capture-screen.mjs <url>`, e confira o
    que aparece antes de dizer que funciona. Teste não vê página em branco nem
    layout quebrado. O hook `Stop` recusa fechar o turno com mudança em
    `src/app/**` ou `src/components/**` sem captura depois dela.
+7. **Quem construiu não avalia o próprio trabalho.** Antes do PR de nível 2 ou
+   3, o agente `architect:verifier` roda o app contra cada critério num
+   contexto limpo e escreve `## Verification` no `notes.md` da spec; o
+   `gh pr create` é recusado sem isso. Fluxo que ele conferiu à mão e importa
+   vira teste end-to-end com o id do critério no nome.
 
 ### Skills
 
