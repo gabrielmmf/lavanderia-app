@@ -118,8 +118,9 @@ Quando os checks estiverem verdes, relate:
   banco isolado;
 - o que vai acontecer no merge (versão que será gerada, se há migration).
 
-E então **pare**. Aceitar o pull request é decisão dele. Não faça merge, não use
-`gh pr merge`, mesmo que todos os checks estejam verdes.
+E então **pare**. Aceitar o pull request é decisão dele: ele faz o merge ou pede
+para você fazer. Faça merge só se ele pedir na conversa, com os checks verdes
+(`gh pr merge --squash`); nunca por iniciativa própria.
 
 ## 7. O que acontece no merge
 
